@@ -1,6 +1,6 @@
 const content = {
     hero: {
-        eyebrow: "Mango milk tea",
+        eyebrow: "",
         title: "A little sunshine,",
         highlight: "in every sip.",
         description:

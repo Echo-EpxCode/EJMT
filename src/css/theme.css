@@ -2,28 +2,28 @@
     color-scheme: light;
 
     /* Brand Colors */
-    --color-forest: #14532d;
-    --color-forest-deep: #166534;
-    --color-mango: #f9c906;
-    --color-golden: hsl(46, 98%, 50%);
-    --color-soft-golden: #fff3b0;
+    --color-forest: #db89b8;       /* Primary Magenta */
+    --color-forest-deep: #a72929;  /* Deep Magenta */
+    --color-mango: #070707;        /* Deep Ink Blue */
+    --color-golden: #245e5e;       /* Amber Gold */
+    --color-soft-golden: #e9640c;  /* Soft Gold */
 
     /* Background Colors */
-    --color-yellow-bg: #ffd633;
+    --color-yellow-bg: #9104z04;    /* Pure White */
     --color-background: var(--color-yellow-bg);
-    --color-cream: #fff3b0;
-    --color-paper: #ffffff;
+    --color-cream: #050505;        /* Soft Cool White */
+    --color-paper: #fafafa;       /* for icons */
 
     /* Fresh Green Accents */
-    --color-green-light: #eaf7dc;
-    --color-green-muted: #b7e532;
+    --color-green-light: #6b0c0c;  /* Soft Cyan */
+    --color-green-muted: #0a7daa;  /* Bright Cyan */
 
     /* Text Colors */
-    --color-ink: #000000;
-    --color-muted: #262626;
+    --color-ink: #f1f1f1;          /* Deep Ink Blue */
+    --color-muted: #020202;        /* Slate Gray */
 
     /* Borders and Effects */
-    --color-border: #e6c64d;
+    --color-border: #1b75dd;
 
     /* Typography */
     --font-body: "DM Sans", sans-serif;
@@ -105,7 +105,7 @@ img {
     width: min(100% - 3rem, 1320px);
     min-height: 92px;
     margin-inline: auto;
-    border-bottom: 1px solid rgb(51 51 51 / 18%);
+    border-bottom: 1px solid rgba(252, 12, 12, 0.1);
 }
 
 .brand {
@@ -180,7 +180,7 @@ img {
 }
 
 .customer-auth-modal::backdrop {
-    background: rgb(0 0 0 / 55%);
+    background: rgba(211, 61, 61, 0.55);
 }
 
 .customer-auth-modal__close {
@@ -289,15 +289,20 @@ img {
     animation: hero-image-enter 900ms ease-out both;
 }
 
-.hero__shade {
+/* .hero__shade {
     background: linear-gradient(
         90deg,
         rgb(51 51 51 / 98%) 0%,
         rgb(51 51 51 / 94%) 30%,
         rgb(51 51 51 / 62%) 53%,
-        rgb(51 51 51 / 10%) 100%
+        rgba(211, 56, 56, 0.1) 100%
     );
+} */
+
+.hero__shade {
+    background:linear-gradient(0deg, rgb(0 0 0 / 98%) 0%, rgb(0 0 0 / 86%) 42%, rgb(0 0 0 / 30%) 100%);
 }
+
 
 .hero__content {
     width: min(100% - 3rem, 1320px);
@@ -330,7 +335,7 @@ img {
 .hero h1 em,
 .section-heading h2 em {
     display: block;
-    color: var(--color-mango);
+    color: var(--color-link);
     font-weight: 600;
     font-style: normal;
 }
@@ -345,9 +350,52 @@ img {
 
 .hero__actions {
     display: flex;
-    align-items: center;
-    gap: 1.75rem;
+    align-items: flex-start;
+    gap: 1.5rem;
     margin-top: 2rem;
+}
+
+.hero__social-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.hero__social-icon {
+    display: grid;
+    width: 3.75rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid rgb(255 255 255 / 72%);
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 180ms ease;
+}
+
+.hero__social-icon img {
+    display: block;
+    width: 62%;
+    height: 62%;
+    object-fit: contain;
+}
+
+.hero__social-link:hover .hero__social-icon,
+.hero__social-link:focus-visible .hero__social-icon {
+    transform: scale(1.12);
+}
+
+.hero__social-link:active .hero__social-icon {
+    transform: scale(1.18);
+}
+
+.hero__social-link:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
 }
 
 .button {
@@ -376,19 +424,6 @@ img {
 
 .button--mango:hover {
     background: var(--color-golden);
-}
-
-.hero__secondary {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.7rem;
-    color: #fff;
-    font-size: 0.9rem;
-    font-weight: 600;
-}
-
-.hero__secondary i {
-    color: var(--color-mango);
 }
 
 .hero__note {
@@ -1199,13 +1234,7 @@ img {
     }
 
     .hero__shade {
-        background: linear-gradient(
-            90deg,
-            var(--color-forest-deep) 0%,
-            rgb(51 51 51 / 95%) 28%,
-            rgb(51 51 51 / 56%) 54%,
-            rgb(51 51 51 / 5%) 100%
-        );
+        background: linear-gradient(0deg, rgb(0 0 0 / 98%) 0%, rgb(0 0 0 / 86%) 42%, rgb(0 0 0 / 30%) 100%);
     }
 }
 
@@ -1287,7 +1316,7 @@ img {
     }
 
     .hero__shade {
-        background: linear-gradient(0deg, rgb(51 51 51 / 98%) 0%, rgb(51 51 51 / 86%) 42%, rgb(51 51 51 / 30%) 100%);
+        background: linear-gradient(0deg, rgb(0 0 0 / 98%) 0%, rgb(0 0 0 / 86%) 42%, rgb(0 0 0 / 30%) 100%)
     }
 
     .hero__content {
