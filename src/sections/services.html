@@ -1,0 +1,42 @@
+<section class="services-section" id="services" aria-labelledby="services-title">
+  <div class="section-shell">
+    <div class="section-heading">
+      <p class="eyebrow eyebrow--mango" data-services-eyebrow>Our Services</p>
+      <h2 id="services-title">
+        <span data-services-title-main>What We</span>
+        <em data-services-title-highlight>Offer.</em>
+      </h2>
+      <p data-services-description class="text-white">Explore examples of our custom printing, personalized gifts, and
+        creative services.
+      </p>
+    </div>
+
+    <div class="services-carousel" data-services-carousel role="group" aria-label="Services image carousel"
+      aria-roledescription="carousel">
+      <div class="services-carousel__controls" role="group" aria-label="Carousel controls">
+        <button class="services-carousel__control" type="button" data-services-previous aria-label="Previous images">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i>
+        </button>
+        <button class="services-carousel__control" type="button" data-services-next aria-label="Next images">
+          <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="services-carousel__viewport" data-services-viewport tabindex="0" role="group"
+        aria-label="Examples of EJMT products">
+        <div class="services-carousel__track" data-services-track></div>
+      </div>
+    </div>
+  </div>
+
+  <dialog class="image-preview-modal" data-image-preview-modal aria-labelledby="image-preview-title">
+    <button class="image-preview-modal__close" type="button" data-image-preview-modal-close
+      aria-label="Close image preview">
+      <i class="bi bi-x-lg" aria-hidden="true"></i>
+    </button>
+    <figure class="image-preview-modal__figure">
+      <img data-image-preview-modal-image alt="">
+      <figcaption id="image-preview-title" data-image-preview-modal-title></figcaption>
+    </figure>
+  </dialog>
+</section>

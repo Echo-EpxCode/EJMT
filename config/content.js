@@ -1,39 +1,99 @@
 const content = {
     hero: {
         eyebrow: "",
-        title: "A little sunshine,",
-        highlight: "in every sip.",
+        title: "MICHAEL TORENO",
+        highlight: "Business Owner",
         description:
-            "Meet Terra Mango: a mango milk tea moment made for slow afternoons, busy days, and everything in between.",
-        primaryLabel: "Find your order",
-        secondaryLabel: "Follow the mango",
+            "From business essentials to personalized prints, we deliver quality printing services with vibrant colors, sharp details, and reliable results. Your ideas, professionally printed.",
     },
     products: {
-        eyebrow: "Our menu",
-        title: "Made for mango",
-        highlight: "moments.",
-        description: "Meet a few favorites from Terra Mango. Ask us about today's available flavors and sizes.",
+        eyebrow: "Our Products",
+        title: "Custom Products",
+        highlight: "Made for You.",
+        description: "Select a product card to view a larger preview.",
         items: [
             {
-                image: "",
-                icon: "bi-cup-hot-fill",
-                title: "Mango Milk Tea",
-                description: "Our signature mango milk tea, creamy, fruity, and made for a brighter break.",
-                price: "Ask for price",
+                image: "./assets/images/EJMT/cap_1.jpg",
+                title: "Customized Mesh Cap",
+                description: "Personalized mesh caps featuring your design or logo.",
             },
             {
-                image: "",
-                icon: "bi-stars",
-                title: "Mango Graham",
-                description: "A sweet mango treat layered with creamy goodness and graham crunch.",
-                price: "Ask for price",
+                image: "./assets/images/EJMT/palque_1.jpg",
+                title: "Customized Sintra Board",
+                description: "Custom-printed boards for signs, displays, and events.",
             },
             {
-                image: "",
-                icon: "bi-heart-fill",
-                title: "Mango Tapioca Shake",
-                description: "A chilled mango shake with chewy tapioca pearls in every sip.",
-                price: "Ask for price",
+                image: "./assets/images/EJMT/pvc-id-card-sample.svg",
+                title: "PVC ID Cards",
+                description: "Custom plastic ID cards for teams and organizations.",
+            },
+            {
+                image: "./assets/images/EJMT/medal_2.jpg",
+                title: "Customized Acrylic Medals",
+                description: "Personalized medals for events, awards, and recognition.",
+            },
+        ],
+    },
+    services: {
+        eyebrow: "Our Services",
+
+        title: {
+            main: "What We",
+            highlight: "Offer.",
+        },
+
+        description: "Explore examples of our custom printing, personalized gifts, and creative services.",
+
+        gallery: [
+            {
+                image: "./assets/images/EJMT/mug_1.jpg",
+                title: "Custom mugs",
+            },
+            {
+                image: "./assets/images/EJMT/mug_3.jpg",
+                title: "Printed mugs",
+            },
+            {
+                image: "./assets/images/EJMT/cap_1.jpg",
+                title: "Custom caps",
+            },
+            {
+                image: "./assets/images/EJMT/tshirt_1.jpg",
+                title: "Custom apparel",
+            },
+            {
+                image: "./assets/images/EJMT/sticker_1.jpg",
+                title: "Custom stickers",
+            },
+            {
+                image: "./assets/images/EJMT/scratch_card_1.jpg",
+                title: "Custom cards",
+            },
+        ],
+
+        items: [
+            {
+                icon: "bi-code-slash",
+
+                title: "Web Development",
+
+                description: "Modern and responsive websites built around your business needs.",
+            },
+
+            {
+                icon: "bi-phone",
+
+                title: "Mobile ",
+
+                description: "A smooth and consistent experience across phones, tablets, and desktops.",
+            },
+
+            {
+                icon: "bi-lightning",
+
+                title: "Fast Performance",
+
+                description: "Optimized pages designed for speed, usability, and a better customer experience.",
             },
         ],
     },
@@ -85,8 +145,9 @@ const content = {
         orderDescription: "Ordering links will be added here soon.",
     },
     footer: {
-        description: "Mango milk tea for a brighter little break.",
-        copyright: "Made for mango moments.",
+        description:
+            "Digital printing, custom gifts, PVC ID cards, signs, and medals for businesses, events, and everyday ideas.",
+        copyright: "Custom prints for every occasion.",
     },
 };
 

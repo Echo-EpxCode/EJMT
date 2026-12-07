@@ -94,6 +94,182 @@ function renderSocialCards(items = content.social.cards) {
     });
 }
 
+function initializeImagePreviewModal() {
+    const dialog = document.querySelector("[data-image-preview-modal]");
+    const dialogImage = dialog?.querySelector("[data-image-preview-modal-image]");
+    const dialogTitle = dialog?.querySelector("[data-image-preview-modal-title]");
+    const dialogClose = dialog?.querySelector("[data-image-preview-modal-close]");
+
+    if (!dialog || !dialogImage || !dialogTitle || !dialogClose) {
+        return;
+    }
+
+    let activeTrigger = null;
+    document.addEventListener("click", (event) => {
+        const trigger = event.target.closest("[data-image-preview]");
+        if (!trigger || !trigger.dataset.previewImage || dialog.open) {
+            return;
+        }
+
+        activeTrigger = trigger;
+        dialogImage.src = trigger.dataset.previewImage;
+        dialogImage.alt = trigger.dataset.previewAlt || "";
+        dialogTitle.textContent = trigger.dataset.previewTitle || "Image preview";
+        dialog.showModal();
+        dialog.dispatchEvent(new Event("image-preview-open", { bubbles: true }));
+    });
+
+    dialogClose.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) {
+            dialog.close();
+        }
+    });
+    dialog.addEventListener("close", () => activeTrigger?.focus());
+}
+
+function renderServicesCarousel(items = content.services.gallery) {
+    const carousel = document.querySelector("[data-services-carousel]");
+
+    if (!carousel) {
+        return;
+    }
+
+    const viewport = carousel.querySelector("[data-services-viewport]");
+    const track = carousel.querySelector("[data-services-track]");
+    const previousButton = carousel.querySelector("[data-services-previous]");
+    const nextButton = carousel.querySelector("[data-services-next]");
+    const imagePreviewModal = document.querySelector("[data-image-preview-modal]");
+
+    if (!viewport || !track || !previousButton || !nextButton) {
+        return;
+    }
+
+    const galleryItems = Array.isArray(items)
+        ? items.filter((item) => item && typeof item.image === "string" && item.image.trim() !== "")
+        : [];
+    if (galleryItems.length === 0) {
+        carousel.hidden = true;
+        return;
+    }
+
+    track.replaceChildren();
+    galleryItems.forEach((item, index) => {
+        const title = typeof item.title === "string" && item.title.trim()
+            ? item.title
+            : `Service example ${index + 1}`;
+        const alt = typeof item.alt === "string" && item.alt.trim() ? item.alt : title;
+        const slide = document.createElement("article");
+        slide.className = "services-carousel__slide";
+        slide.setAttribute("role", "group");
+        slide.setAttribute("aria-roledescription", "slide");
+        slide.setAttribute("aria-label", `${index + 1} of ${galleryItems.length}: ${title}`);
+
+        const imageButton = document.createElement("button");
+        imageButton.className = "services-carousel__image-button";
+        imageButton.type = "button";
+        imageButton.dataset.imagePreview = "";
+        imageButton.dataset.previewImage = item.image;
+        imageButton.dataset.previewAlt = alt;
+        imageButton.dataset.previewTitle = title;
+        imageButton.setAttribute("aria-label", `View larger image: ${title}`);
+
+        const image = document.createElement("img");
+        image.src = item.image;
+        image.alt = alt;
+        image.loading = "lazy";
+        image.decoding = "async";
+        imageButton.append(image);
+
+        const caption = document.createElement("p");
+        caption.className = "services-carousel__caption";
+        caption.textContent = title;
+
+        slide.append(imageButton, caption);
+        track.append(slide);
+    });
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let autoplayTimer;
+
+    function getStep() {
+        const firstSlide = track.firstElementChild;
+        if (!firstSlide) {
+            return 0;
+        }
+
+        const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
+        return firstSlide.getBoundingClientRect().width + gap;
+    }
+
+    function getVisibleCount() {
+        const step = getStep();
+        return step > 0 ? Math.max(1, Math.round(viewport.clientWidth / step)) : 1;
+    }
+
+    function updateControls() {
+        const noOverflow = viewport.scrollWidth <= viewport.clientWidth + 1;
+        const disabled = noOverflow || galleryItems.length <= getVisibleCount();
+        previousButton.disabled = disabled;
+        nextButton.disabled = disabled;
+    }
+
+    function moveCarousel(direction) {
+        const step = getStep();
+        const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+        if (step === 0 || maxScroll === 0) {
+            return;
+        }
+
+        const target = viewport.scrollLeft + step * direction;
+        const nextPosition = target > maxScroll + 1
+            ? 0
+            : target < -1
+                ? maxScroll
+                : Math.max(0, Math.min(target, maxScroll));
+        viewport.scrollTo({
+            left: nextPosition,
+            behavior: prefersReducedMotion.matches ? "auto" : "smooth",
+        });
+    }
+
+    function stopAutoplay() {
+        window.clearInterval(autoplayTimer);
+        autoplayTimer = undefined;
+    }
+
+    function startAutoplay() {
+        stopAutoplay();
+        if (prefersReducedMotion.matches || document.hidden || imagePreviewModal?.open
+            || carousel.matches(":hover") || carousel.contains(document.activeElement)
+            || galleryItems.length <= getVisibleCount()) {
+            return;
+        }
+
+        autoplayTimer = window.setInterval(() => moveCarousel(1), 5000);
+    }
+
+    previousButton.addEventListener("click", () => moveCarousel(-1));
+    nextButton.addEventListener("click", () => moveCarousel(1));
+    carousel.addEventListener("mouseenter", stopAutoplay);
+    carousel.addEventListener("mouseleave", startAutoplay);
+    carousel.addEventListener("focusin", stopAutoplay);
+    carousel.addEventListener("focusout", () => window.setTimeout(startAutoplay, 0));
+    carousel.addEventListener("pointerdown", stopAutoplay);
+    carousel.addEventListener("pointerup", () => window.setTimeout(startAutoplay, 2500));
+    document.addEventListener("image-preview-open", stopAutoplay);
+    imagePreviewModal?.addEventListener("close", startAutoplay);
+    window.addEventListener("resize", () => {
+        updateControls();
+        startAutoplay();
+    });
+    document.addEventListener("visibilitychange", startAutoplay);
+    prefersReducedMotion.addEventListener("change", startAutoplay);
+
+    updateControls();
+    startAutoplay();
+}
+
 function renderProducts() {
     const grid = document.querySelector("[data-products-grid]");
 
@@ -135,19 +311,21 @@ function renderProducts() {
         const description = document.createElement("p");
         description.textContent = product.description;
 
-        const footer = document.createElement("div");
-        footer.className = "product-card__footer";
+        const previewButton = document.createElement("button");
+        previewButton.className = "product-card__trigger";
+        previewButton.type = "button";
+        previewButton.dataset.imagePreview = "";
+        previewButton.dataset.previewImage = product.image || "";
+        previewButton.dataset.previewAlt = product.title || "";
+        previewButton.dataset.previewTitle = product.title || "Product image";
+        previewButton.setAttribute("aria-label", `View larger image: ${product.title || "product"}`);
+        const previewIcon = document.createElement("i");
+        previewIcon.className = "bi bi-arrows-angle-expand";
+        previewIcon.setAttribute("aria-hidden", "true");
+        previewButton.append(previewIcon);
 
-        const price = document.createElement("span");
-        price.textContent = product.price || "";
-
-        const arrow = document.createElement("i");
-        arrow.className = "bi bi-arrow-right";
-        arrow.setAttribute("aria-hidden", "true");
-
-        footer.append(price, arrow);
-        details.append(title, description, footer);
-        card.append(media, details);
+        details.append(title, description);
+        card.append(media, details, previewButton);
         grid.append(card);
     });
 }
@@ -516,6 +694,10 @@ function applyContent(publicData = null) {
     setText("[data-hero-title]", content.hero.title);
     setText("[data-hero-highlight]", content.hero.highlight);
     setText("[data-hero-description]", content.hero.description);
+    setText("[data-services-eyebrow]", content.services.eyebrow);
+    setText("[data-services-title-main]", content.services.title.main);
+    setText("[data-services-title-highlight]", content.services.title.highlight);
+    setText("[data-services-description]", content.services.description);
     setText("[data-hero-primary-label]", content.hero.primaryLabel);
     setText("[data-hero-secondary-label]", content.hero.secondaryLabel);
     setText("[data-products-eyebrow]", content.products.eyebrow);
@@ -557,6 +739,7 @@ function applyContent(publicData = null) {
     }
 
     const links = Array.isArray(publicData?.links) ? publicData.links : [];
+    renderServicesCarousel();
     renderProducts();
     renderDigitalStampCard();
     renderOrderOptions(links);
@@ -602,6 +785,7 @@ async function renderWebsite() {
         markup.forEach((section) => app.insertAdjacentHTML("beforeend", section));
 
         applyContent(publicData);
+        initializeImagePreviewModal();
         initializeMobileNavigation();
         initializeCustomerAuthModal();
         renderFloatingActions(publicData?.links || []);

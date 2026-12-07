@@ -1,3 +1,3 @@
-const sections = ["header", "hero", "products", "social", "footer"];
+const sections = ["header", "hero", "services", "products", "location", "footer"];
 
 export default sections;
