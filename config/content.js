@@ -23,7 +23,7 @@ const content = {
                 description: "Custom-printed boards for signs, displays, and events.",
             },
             {
-                image: "./assets/images/EJMT/pvc-id-card-sample.svg",
+                image: "./assets/images/EJMT/id_3.jpg",
                 title: "PVC ID Cards",
                 description: "Custom plastic ID cards for teams and organizations.",
             },
@@ -46,12 +46,16 @@ const content = {
 
         gallery: [
             {
-                image: "./assets/images/EJMT/mug_1.jpg",
-                title: "Custom mugs",
+                image: "./assets/images/EJMT/canvas_3.jpg",
+                title: "Sintra Board Printing",
             },
             {
-                image: "./assets/images/EJMT/mug_3.jpg",
-                title: "Printed mugs",
+                image: "./assets/images/EJMT/frame_2.jpg",
+                title: "Family Photos",
+            },
+            {
+                image: "./assets/images/EJMT/card-2.jpg",
+                title: "Card Printing",
             },
             {
                 image: "./assets/images/EJMT/cap_1.jpg",
