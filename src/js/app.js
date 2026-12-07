@@ -471,7 +471,7 @@ function renderPublicBranches(branches = []) {
 function renderFloatingActions(links = []) {
     const root = document.createElement("nav");
     root.className = "floating-actions";
-    root.setAttribute("aria-label", "Order with a delivery app");
+    root.setAttribute("aria-label", "Contact and ordering options");
 
     const publicLinks = links.filter((item) => item.type === "ordering" && safeExternalUrl(item.url));
     if (publicLinks.length > 0) {
@@ -491,18 +491,55 @@ function renderFloatingActions(links = []) {
             link.append(icon);
             root.append(link);
         });
-
-        document.body.append(root);
-        return;
     }
 
     site.orderingActions.forEach((action) => {
+        if (action.id === "phone") {
+            const details = document.createElement("details");
+            details.className = "floating-actions__phone";
+
+            const summary = document.createElement("summary");
+            summary.className = "floating-actions__button floating-actions__phone-button";
+            summary.title = "Choose a phone number to call";
+            summary.setAttribute("aria-label", "Choose a phone number to call");
+            summary.style.setProperty("--action-color", action.color);
+
+            const image = document.createElement("img");
+            image.src = action.logo;
+            image.alt = "";
+            image.loading = "lazy";
+            summary.append(image);
+
+            const options = document.createElement("div");
+            options.className = "floating-actions__phone-options";
+
+            const heading = document.createElement("h2");
+            heading.textContent = "Call EJMT Digital Printing Services";
+            options.append(heading);
+
+            action.phoneNumbers.forEach((phoneNumber) => {
+                const phoneLink = document.createElement("a");
+                phoneLink.href = phoneNumber.href;
+                phoneLink.textContent = phoneNumber.label;
+                phoneLink.setAttribute("aria-label", `Call ${phoneNumber.label}`);
+                options.append(phoneLink);
+            });
+
+            details.append(summary, options);
+            root.append(details);
+            return;
+        }
+
         const link = document.createElement("a");
         link.className = "floating-actions__button";
         link.href = action.href;
-        link.title = `Order with ${action.label}`;
-        link.setAttribute("aria-label", `Order with ${action.label}. Ordering link coming soon.`);
+        link.title = `Message us on ${action.label}`;
+        link.setAttribute("aria-label", `Message us on ${action.label}`);
         link.style.setProperty("--action-color", action.color);
+        if (action.target) {
+            link.target = action.target;
+            link.rel = action.rel;
+        }
 
         const image = document.createElement("img");
         image.src = action.logo;

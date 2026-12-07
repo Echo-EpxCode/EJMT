@@ -146,7 +146,7 @@ const content = {
     },
     footer: {
         description:
-            "Digital printing, custom gifts, PVC ID cards, signs, and medals for businesses, events, and everyday ideas.",
+            "Quality prints. Creative possibilities. Every time.",
         copyright: "Custom prints for every occasion.",
     },
 };
